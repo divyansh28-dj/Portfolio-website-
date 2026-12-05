@@ -1,0 +1,1434 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divyansh Shah — Interactive 3D Developer World</title>
+  <meta name="description" content="Explore the interactive 3D developer world of Divyansh Shah — Frontend Developer.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#D2BBFF',
+        'on-secondary': '#3F008E',
+        'secondary-container': '#6001D1',
+        'on-secondary-container': '#EADDFF',
+        'tertiary': '#4CD7F6',
+        'on-tertiary': '#003640',
+        'tertiary-container': '#00788C',
+        'on-tertiary-container': '#D7F6FF',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#080E1D',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#DDE2F8',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#434655',
+        'inverse-surface': '#DDE2F8',
+        'inverse-on-surface': '#2A3040',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'card-tilt': '280ms',
+        'surface-enter': '600ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-tilt': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-tilt': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    html, body {
+      overflow-x: hidden;
+    }
+
+    /* 3D Door Hallway Mechanics */
+    .door-frame {
+      perspective: 1400px;
+    }
+    .door-leaf {
+      transform-style: preserve-3d;
+      transform-origin: left center;
+      transition: transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .door-frame.is-open .door-leaf {
+      transform: rotateY(-108deg);
+    }
+
+    /* Typing caret */
+    @keyframes blinkCaret {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-caret {
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      background-color: #4CD7F6;
+      margin-left: 4px;
+      vertical-align: text-bottom;
+      animation: blinkCaret 0.9s infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Pull chain handle */
+    .pull-chain-handle {
+      touch-action: none;
+      user-select: none;
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .door-leaf { transition: none; }
+      .typing-caret { animation: none; }
+      .animate-float-slow { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <!-- Loading Screen -->
+  <div id="world-loader" class="fixed inset-0 z-50 bg-surface-dim flex flex-col items-center justify-center gap-gutter-md transition-opacity duration-surface-enter" aria-hidden="true">
+    <div class="relative w-20 h-20 flex items-center justify-center">
+      <div class="absolute inset-0 rounded-full border-2 border-tertiary/30 border-t-tertiary animate-spin"></div>
+      <div class="absolute inset-2 rounded-full border-2 border-primary/30 border-b-primary animate-spin" style="animation-direction: reverse; animation-duration: 1.4s;"></div>
+      <span class="font-display text-title-lg text-tertiary" data-design-text-token="title-lg">DS</span>
+    </div>
+    <span class="font-label text-label-lg text-on-surface tracking-widest uppercase" data-design-text-token="label-lg">Entering 3D Developer World</span>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="world-toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 hidden max-w-sm rounded-md bg-surface-container-high/95 backdrop-blur-xl border border-tertiary/50 px-gutter-lg py-gutter-md shadow-2xl">
+    <div class="flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-tertiary text-title-lg" aria-hidden="true">info</span>
+      <p id="world-toast-msg" class="font-body text-body-md text-on-surface" data-design-text-token="body-md"></p>
+    </div>
+  </div>
+
+  <!-- Floating Glass Navigation -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-gutter-md md:px-gutter-lg pointer-events-none">
+    <nav aria-label="World navigation" class="pointer-events-auto max-w-6xl mx-auto rounded-full bg-surface-container-low/80 backdrop-blur-xl border border-outline-variant/50 px-gutter-md md:px-gutter-lg py-3 flex items-center justify-between shadow-2xl">
+      <a href="#hero" class="flex items-center gap-gutter-sm rounded-full px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+        <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-display text-title-md border border-primary/40" data-design-text-token="title-md">DS</span>
+        <span class="font-headline text-title-md text-on-surface hidden sm:inline" data-design-text-token="title-md">Divyansh World</span>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-gutter-xs">
+        <li><a href="#hero" class="px-gutter-md py-2 rounded-full font-label text-label-lg text-on-surface hover:text-tertiary transition-colors duration-state-change"><span data-design-text-token="label-lg">World</span></a></li>
+        <li><a href="#about" class="px-gutter-md py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-tertiary transition-colors duration-state-change"><span data-design-text-token="label-lg">Story Chest</span></a></li>
+        <li><a href="#education" class="px-gutter-md py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-tertiary transition-colors duration-state-change"><span data-design-text-token="label-lg">Journey</span></a></li>
+        <li><a href="#practical-skills" class="px-gutter-md py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-tertiary transition-colors duration-state-change"><span data-design-text-token="label-lg">Skills</span></a></li>
+        <li><a href="#doors" class="px-gutter-md py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-tertiary transition-colors duration-state-change"><span data-design-text-token="label-lg">4 Doors</span></a></li>
+        <li><a href="#contact" class="px-gutter-md py-2 rounded-full font-label text-label-lg text-on-surface-variant hover:text-tertiary transition-colors duration-state-change"><span data-design-text-token="label-lg">Desk Lamp</span></a></li>
+      </ul>
+
+      <button id="mobile-nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface border border-outline-variant hover:border-tertiary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </nav>
+
+    <div id="mobile-nav-drawer" class="pointer-events-auto md:hidden hidden max-w-6xl mx-auto mt-2 rounded-lg bg-surface-container-low/95 backdrop-blur-xl border border-outline-variant/60 p-gutter-md shadow-2xl">
+      <ul class="flex flex-col gap-gutter-xs">
+        <li><a href="#hero" class="block px-gutter-md py-2.5 rounded-DEFAULT font-label text-label-lg text-on-surface hover:bg-surface-container-high"><span data-design-text-token="label-lg">World</span></a></li>
+        <li><a href="#about" class="block px-gutter-md py-2.5 rounded-DEFAULT font-label text-label-lg text-on-surface-variant hover:bg-surface-container-high"><span data-design-text-token="label-lg">Story Chest</span></a></li>
+        <li><a href="#education" class="block px-gutter-md py-2.5 rounded-DEFAULT font-label text-label-lg text-on-surface-variant hover:bg-surface-container-high"><span data-design-text-token="label-lg">Journey</span></a></li>
+        <li><a href="#practical-skills" class="block px-gutter-md py-2.5 rounded-DEFAULT font-label text-label-lg text-on-surface-variant hover:bg-surface-container-high"><span data-design-text-token="label-lg">Skills</span></a></li>
+        <li><a href="#doors" class="block px-gutter-md py-2.5 rounded-DEFAULT font-label text-label-lg text-on-surface-variant hover:bg-surface-container-high"><span data-design-text-token="label-lg">4 Doors</span></a></li>
+        <li><a href="#contact" class="block px-gutter-md py-2.5 rounded-DEFAULT font-label text-label-lg text-on-surface-variant hover:bg-surface-container-high"><span data-design-text-token="label-lg">Desk Lamp</span></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. INTRODUCTION – CINEMATIC HERO WORLD -->
+    <section id="hero" class="relative min-h-[1024px] flex items-center pt-28 pb-20 px-page-margin overflow-hidden bg-surface-dim" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <canvas id="world-hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+      <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/40 to-surface-dim/70 pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-2 rounded-full bg-surface-container-low/80 backdrop-blur-md border border-tertiary/40">
+            <span class="w-2.5 h-2.5 rounded-full bg-tertiary" aria-hidden="true"></span>
+            <span class="font-label text-label-lg text-tertiary" data-design-text-token="label-lg">Interactive 3D Developer World</span>
+          </div>
+
+          <div class="rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/50 p-gutter-lg md:p-gutter-xl shadow-2xl">
+            <h1 id="hero-typing-heading" class="font-display text-display-md-mobile md:text-display-md text-on-surface whitespace-pre-line" data-design-text-token="display-md">Hi, my name is Divyansh Shah.
+I am a Frontend Developer.
+Welcome to my World!</h1>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#about" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-4 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg border border-tertiary/50 hover:bg-secondary-container transition-transform duration-state-change hover:-translate-y-0.5 shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+              <span data-design-text-token="label-lg">ENTER MY WORLD</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+
+            <a href="#doors" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-4 rounded-full bg-surface-container-low/80 backdrop-blur-md text-on-surface font-label text-label-lg border border-outline-variant hover:border-tertiary hover:text-tertiary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">door_open</span>
+              <span data-design-text-token="label-lg">Explore 4 Doors</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 hidden lg:flex flex-col items-end justify-end pt-48 pointer-events-none">
+          <div class="animate-float-slow rounded-md bg-surface-container-low/80 backdrop-blur-xl border border-tertiary/40 px-gutter-lg py-gutter-md shadow-2xl max-w-xs">
+            <span class="font-label text-label-sm text-tertiary uppercase block mb-1" data-design-text-token="label-sm">3D Workspace Active</span>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Move your mouse to orbit the 3D developer character, glowing laptop, and floating code symbols.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME – INTERACTIVE UNLOCKABLE TREASURE CHEST -->
+    <section id="about" class="relative py-section px-page-margin bg-surface border-t border-outline-variant/20">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <span class="font-label text-label-lg text-tertiary uppercase tracking-widest" data-design-text-token="label-lg">01 / About Me</span>
+          <h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface" data-design-text-token="display-md">Unlock My Story</h2>
+          <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+            Click the antique lock on the 3D treasure chest to open it and reveal my story and core interests.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- 3D Treasure Chest & Lock -->
+          <div class="lg:col-span-5 flex flex-col items-center gap-gutter-md">
+            <div class="relative w-full h-80 sm:h-96 rounded-xl bg-surface-container-lowest border border-outline-variant/50 overflow-hidden shadow-2xl">
+              <canvas id="chest-canvas" class="w-full h-full cursor-pointer" aria-label="Interactive 3D Treasure Chest"></canvas>
+              <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-surface-dim/85 backdrop-blur-md border border-tertiary/40">
+                <span id="chest-status-badge" class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">LOCKED — CLICK TO UNLOCK</span>
+              </div>
+            </div>
+
+            <button id="unlock-chest-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg border border-tertiary/50 hover:bg-secondary-container transition-transform duration-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary shadow-xl">
+              <span id="unlock-chest-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+              <span id="unlock-chest-label" data-design-text-token="label-lg">Unlock My Story</span>
+            </button>
+          </div>
+
+          <!-- Revealed About Me Panel -->
+          <div class="lg:col-span-7">
+            <div id="chest-locked-hint" class="rounded-xl bg-surface-container-low/70 backdrop-blur-xl border border-dashed border-outline-variant p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md min-h-80">
+              <span class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-tertiary border border-tertiary/40">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">lock</span>
+              </span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Story Locked Inside the 3D Chest</h3>
+              <p class="font-body text-body-md text-on-surface-variant max-w-md" data-design-text-token="body-md">
+                Click the 3D lock or the &#34;Unlock My Story&#34; button to physically open the chest and reveal my introduction and interests.
+              </p>
+            </div>
+
+            <div id="chest-revealed-content" class="hidden rounded-xl bg-surface-container-low/85 backdrop-blur-xl border border-tertiary/50 p-gutter-xl flex flex-col gap-gutter-lg shadow-2xl">
+              <div class="flex flex-col sm:flex-row items-center sm:items-start gap-gutter-lg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDctyDNAhU95WtZOytAMRwx_hOpTtosJutL6VMnH_rj2CJry-YAraxKhrxCvRhcGrU2zB9Gf2Bt_nzVV0pC_rHkDgf67fPiHTeD-YiRElOrwCyW_bOvmSICBSMdsK-_KKQHV5lgBPKGRRTWiBIj8jbCilEo9Lvhe0ikJb-GFTjzetDrw0tiOxIIS3qxtPTBhLXlOUzR4qlLNUVDtkQGwc-vefblEBtBF1jm4M-K64Dybz5ZWyESHghY_9s" alt="Portrait of Divyansh Shah" class="w-24 h-28 rounded-lg object-cover object-top border border-tertiary/50 shrink-0">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-tertiary uppercase" data-design-text-token="label-sm">Story Unlocked</span>
+                  <p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+                    &#34;Hello! I am Divyansh Shah, a B.Sc. CA &amp; IT student and passionate Frontend Developer. I enjoy creating modern, responsive and interactive websites. I love exploring new technologies, learning programming and building creative digital experiences.&#34;
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-gutter-md border-t border-outline-variant/40 flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-lg text-primary uppercase" data-design-text-token="label-lg">My Interests</span>
+                <div class="flex flex-wrap gap-gutter-sm">
+                  <span class="px-4 py-2 rounded-full bg-surface-container text-tertiary font-label text-label-sm border border-tertiary/40" data-design-text-token="label-sm">Website / App Builds</span>
+                  <span class="px-4 py-2 rounded-full bg-surface-container text-primary font-label text-label-sm border border-primary/40" data-design-text-token="label-sm">UI Designs</span>
+                  <span class="px-4 py-2 rounded-full bg-surface-container text-secondary font-label text-label-sm border border-secondary/40" data-design-text-token="label-sm">Learning New Skills</span>
+                  <span class="px-4 py-2 rounded-full bg-surface-container text-tertiary font-label text-label-sm border border-tertiary/40" data-design-text-token="label-sm">Interactive Web Experiences</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EDUCATION – 3D SCROLLING JOURNEY -->
+    <section id="education" class="relative py-section px-page-margin bg-surface-dim border-t border-outline-variant/20">
+      <div class="max-w-5xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-lg text-tertiary uppercase tracking-widest" data-design-text-token="label-lg">02 / 3D Scrolling Journey</span>
+          <h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface" data-design-text-token="display-md">Education Journey</h2>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+            Scroll forward through my academic milestones.
+          </p>
+        </div>
+
+        <div class="relative pl-8 md:pl-12 flex flex-col gap-gutter-xl">
+          <!-- Scroll-driven Progress Rail -->
+          <div class="absolute left-3 md:left-5 top-2 bottom-2 w-1 rounded-full bg-surface-container-high overflow-hidden" aria-hidden="true">
+            <div id="edu-progress-fill" class="w-full h-1/2 bg-gradient-to-b from-tertiary via-primary-container to-secondary-container transition-transform duration-state-change"></div>
+          </div>
+
+          <!-- Milestone 1: B.Sc. CA & IT – Ganpat University -->
+          <article class="relative rounded-xl bg-surface-container-low/85 backdrop-blur-xl border border-outline-variant/50 p-gutter-lg md:p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:border-tertiary/60 transition-colors duration-state-change shadow-2xl">
+            <span class="absolute -left-11 md:-left-14 top-8 w-6 h-6 rounded-full bg-surface-dim border-2 border-tertiary flex items-center justify-center" aria-hidden="true">
+              <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+            </span>
+            <div class="flex items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-md bg-tertiary-container/20 border border-tertiary/40 flex items-center justify-center text-tertiary shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-tertiary uppercase" data-design-text-token="label-sm">Undergraduate Degree</span>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">B.Sc. CA &amp; IT – Ganpat University</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Computer Applications &amp; Information Technology — Year 1.</p>
+              </div>
+            </div>
+            <div class="flex flex-col sm:items-end shrink-0">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Year 1 CGPA</span>
+              <span class="font-display text-headline-lg text-tertiary tabular-nums" data-design-text-token="headline-lg">7.18</span>
+            </div>
+          </article>
+
+          <!-- Milestone 2: 12th Commerce -->
+          <article class="relative rounded-xl bg-surface-container-low/85 backdrop-blur-xl border border-outline-variant/50 p-gutter-lg md:p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:border-primary/60 transition-colors duration-state-change shadow-2xl">
+            <span class="absolute -left-11 md:-left-14 top-8 w-6 h-6 rounded-full bg-surface-dim border-2 border-primary flex items-center justify-center" aria-hidden="true">
+              <span class="w-2 h-2 rounded-full bg-primary"></span>
+            </span>
+            <div class="flex items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-md bg-primary-container/20 border border-primary/40 flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">analytics</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">Higher Secondary</span>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">12th Commerce</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Completed higher secondary commerce studies before transitioning into IT.</p>
+              </div>
+            </div>
+            <div class="flex flex-col sm:items-end shrink-0">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Score</span>
+              <span class="font-display text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">82.13%</span>
+            </div>
+          </article>
+
+          <!-- Milestone 3: 10th SSC -->
+          <article class="relative rounded-xl bg-surface-container-low/85 backdrop-blur-xl border border-outline-variant/50 p-gutter-lg md:p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:border-secondary/60 transition-colors duration-state-change shadow-2xl">
+            <span class="absolute -left-11 md:-left-14 top-8 w-6 h-6 rounded-full bg-surface-dim border-2 border-secondary flex items-center justify-center" aria-hidden="true">
+              <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            </span>
+            <div class="flex items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-md bg-secondary-container/20 border border-secondary/40 flex items-center justify-center text-secondary shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-secondary uppercase" data-design-text-token="label-sm">Secondary School Certificate</span>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">10th SSC</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Completed foundational secondary education.</p>
+              </div>
+            </div>
+            <div class="flex flex-col sm:items-end shrink-0">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Score</span>
+              <span class="font-display text-headline-lg text-secondary tabular-nums" data-design-text-token="headline-lg">65.18%</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICAL SKILLS – COMPACT 3D SPEAKING BOY & SKILL MATRIX -->
+    <section id="practical-skills" class="relative py-12 px-page-margin bg-surface border-t border-outline-variant/20 overflow-hidden">
+      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-tertiary uppercase tracking-widest" data-design-text-token="label-lg">03 / Practical Skills</span>
+            <h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface" data-design-text-token="display-md">Skills Showcase</h2>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant max-w-md" data-design-text-token="body-md">
+            Tap any skill to hear what the 3D developer boy says about it.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/50 p-gutter-lg shadow-2xl">
+          <!-- Compact 3D Speaking Boy Stage -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+            <div class="relative h-64 rounded-lg bg-surface-container-lowest border border-tertiary/40 overflow-hidden">
+              <canvas id="skills-reactor-canvas" class="w-full h-full" aria-label="3D Boy Presenting Practical Skills"></canvas>
+              <!-- Speech Bubble -->
+              <div class="absolute top-3 right-3 left-3 sm:left-auto sm:max-w-xs rounded-lg bg-surface-container/95 backdrop-blur-md border border-tertiary/50 px-gutter-md py-2 shadow-lg">
+                <span id="reactor-skill-name" class="font-label text-label-sm text-tertiary block" data-design-text-token="label-sm">Divyansh Bot says:</span>
+                <p id="reactor-skill-desc" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">&#34;Here are my practical skills! Click any one.&#34;</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Space-Efficient Skill Pills -->
+          <div class="lg:col-span-7 flex flex-wrap gap-gutter-sm items-center content-center">
+            <button type="button" data-reactor-skill="HTML" data-reactor-detail="&#34;I use HTML for clean, semantic &amp; accessible web structure.&#34;" class="reactor-card inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface-container border border-outline-variant/60 hover:border-tertiary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+              <span class="material-symbols-outlined text-title-lg text-tertiary" aria-hidden="true">html</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">HTML</span>
+            </button>
+
+            <button type="button" data-reactor-skill="CSS" data-reactor-detail="&#34;I style responsive layouts, Grid, glassmorphism &amp; animations with CSS.&#34;" class="reactor-card inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface-container border border-outline-variant/60 hover:border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">palette</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">CSS</span>
+            </button>
+
+            <button type="button" data-reactor-skill="JavaScript (Basic)" data-reactor-detail="&#34;I use JavaScript (Basic) for DOM interactivity &amp; UI events.&#34;" class="reactor-card inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface-container border border-outline-variant/60 hover:border-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+              <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">javascript</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">JavaScript (Basic)</span>
+            </button>
+
+            <button type="button" data-reactor-skill="Java" data-reactor-detail="&#34;I use Java for object-oriented programming &amp; structured logic.&#34;" class="reactor-card inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface-container border border-outline-variant/60 hover:border-tertiary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+              <span class="material-symbols-outlined text-title-lg text-tertiary" aria-hidden="true">coffee</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Java</span>
+            </button>
+
+            <button type="button" data-reactor-skill="C" data-reactor-detail="&#34;I practice C for core procedural algorithms &amp; logic building.&#34;" class="reactor-card inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface-container border border-outline-variant/60 hover:border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">memory</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">C</span>
+            </button>
+
+            <button type="button" data-reactor-skill="SQL" data-reactor-detail="&#34;I write SQL queries for relational tables &amp; data management.&#34;" class="reactor-card inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface-container border border-outline-variant/60 hover:border-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+              <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">database</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">SQL</span>
+            </button>
+
+            <button type="button" data-reactor-skill="API" data-reactor-detail="&#34;I connect frontends with REST APIs &amp; JSON data.&#34;" class="reactor-card inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface-container border border-outline-variant/60 hover:border-tertiary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+              <span class="material-symbols-outlined text-title-lg text-tertiary" aria-hidden="true">api</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">API</span>
+            </button>
+
+            <button type="button" data-reactor-skill="Supabase" data-reactor-detail="&#34;I use Supabase for Postgres databases &amp; cloud backend.&#34;" class="reactor-card inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface-container border border-outline-variant/60 hover:border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">cloud_done</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Supabase</span>
+            </button>
+
+            <button type="button" data-reactor-skill="Authorization" data-reactor-detail="&#34;I implement Authorization for login sessions &amp; user access.&#34;" class="reactor-card inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface-container border border-outline-variant/60 hover:border-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+              <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">verified_user</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Authorization</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS – FOUR INTERACTIVE 3D PROJECT DOORS -->
+    <section id="doors" class="relative py-section px-page-margin bg-surface-dim border-t border-outline-variant/20">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <span class="font-label text-label-lg text-tertiary uppercase tracking-widest" data-design-text-token="label-lg">03 / 3D Project Hallway</span>
+          <h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface" data-design-text-token="display-md">Four Interactive 3D Doors</h2>
+          <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+            Click any of the four 3D hallway doors to swing it open and explore the project inside.
+          </p>
+        </div>
+
+        <!-- Hallway of 4 Doors -->
+        <div id="hallway-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- DOOR 01 – STUDYHUB -->
+          <div class="door-frame relative h-96 rounded-xl bg-surface-container-lowest border border-tertiary/40 p-2 shadow-2xl" data-door-id="studyhub">
+            <div class="w-full h-full rounded-lg bg-surface-container flex flex-col items-center justify-center p-gutter-md text-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">ENTERING ROOM 01...</span>
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">STUDYHUB</p>
+            </div>
+            <button type="button" data-open-door="studyhub" aria-label="Open Door 01 StudyHub" class="door-leaf absolute inset-2 rounded-lg bg-gradient-to-b from-surface-container-high to-surface-container-lowest border border-tertiary/60 p-gutter-lg flex flex-col justify-between items-start text-left shadow-2xl hover:border-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary cursor-pointer">
+              <span class="px-3 py-1 rounded-full bg-surface-dim/90 border border-tertiary/40 font-label text-label-sm text-tertiary" data-design-text-token="label-sm">DOOR 01</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="material-symbols-outlined text-display-md-mobile text-tertiary" aria-hidden="true">menu_book</span>
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">STUDYHUB</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Educational resource-sharing platform.</p>
+              </div>
+              <div class="w-full flex items-center justify-between pt-2 border-t border-outline-variant/40">
+                <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Click to Open</span>
+                <span class="w-3 h-7 rounded-full bg-tertiary/80 border border-on-tertiary" aria-hidden="true"></span>
+              </div>
+            </button>
+          </div>
+
+          <!-- DOOR 02 – STUDYHUB AI MANAGER -->
+          <div class="door-frame relative h-96 rounded-xl bg-surface-container-lowest border border-secondary/40 p-2 shadow-2xl" data-door-id="studyhub-manager">
+            <div class="w-full h-full rounded-lg bg-surface-container flex flex-col items-center justify-center p-gutter-md text-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">ENTERING ROOM 02...</span>
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">STUDYHUB AI MANAGER</p>
+            </div>
+            <button type="button" data-open-door="studyhub-manager" aria-label="Open Door 02 StudyHub AI Manager" class="door-leaf absolute inset-2 rounded-lg bg-gradient-to-b from-surface-container-high to-surface-container-lowest border border-secondary/60 p-gutter-lg flex flex-col justify-between items-start text-left shadow-2xl hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary cursor-pointer">
+              <span class="px-3 py-1 rounded-full bg-surface-dim/90 border border-secondary/40 font-label text-label-sm text-secondary" data-design-text-token="label-sm">DOOR 02</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="material-symbols-outlined text-display-md-mobile text-secondary" aria-hidden="true">monitoring</span>
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">STUDYHUB AI MANAGER</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">AI-powered website management concept.</p>
+              </div>
+              <div class="w-full flex items-center justify-between pt-2 border-t border-outline-variant/40">
+                <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Click to Open</span>
+                <span class="w-3 h-7 rounded-full bg-secondary/80 border border-on-secondary" aria-hidden="true"></span>
+              </div>
+            </button>
+          </div>
+
+          <!-- DOOR 03 – PERSONAL PORTFOLIO -->
+          <div class="door-frame relative h-96 rounded-xl bg-surface-container-lowest border border-primary/40 p-2 shadow-2xl" data-door-id="portfolio">
+            <div class="w-full h-full rounded-lg bg-surface-container flex flex-col items-center justify-center p-gutter-md text-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">ENTERING ROOM 03...</span>
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">PERSONAL PORTFOLIO</p>
+            </div>
+            <button type="button" data-open-door="portfolio" aria-label="Open Door 03 Personal Portfolio" class="door-leaf absolute inset-2 rounded-lg bg-gradient-to-b from-surface-container-high to-surface-container-lowest border border-primary/60 p-gutter-lg flex flex-col justify-between items-start text-left shadow-2xl hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary cursor-pointer">
+              <span class="px-3 py-1 rounded-full bg-surface-dim/90 border border-primary/40 font-label text-label-sm text-primary" data-design-text-token="label-sm">DOOR 03</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="material-symbols-outlined text-display-md-mobile text-primary" aria-hidden="true">view_in_ar</span>
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">PERSONAL PORTFOLIO</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">3D animations &amp; frontend showcase.</p>
+              </div>
+              <div class="w-full flex items-center justify-between pt-2 border-t border-outline-variant/40">
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Click to Open</span>
+                <span class="w-3 h-7 rounded-full bg-primary/80 border border-on-primary" aria-hidden="true"></span>
+              </div>
+            </button>
+          </div>
+
+          <!-- DOOR 04 – CLIENT WEBSITE PROJECT -->
+          <div class="door-frame relative h-96 rounded-xl bg-surface-container-lowest border border-tertiary/40 p-2 shadow-2xl" data-door-id="client-project">
+            <div class="w-full h-full rounded-lg bg-surface-container flex flex-col items-center justify-center p-gutter-md text-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">ENTERING ROOM 04...</span>
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">CLIENT WEBSITE PROJECT</p>
+            </div>
+            <button type="button" data-open-door="client-project" aria-label="Open Door 04 Client Website Project" class="door-leaf absolute inset-2 rounded-lg bg-gradient-to-b from-surface-container-high to-surface-container-lowest border border-tertiary/60 p-gutter-lg flex flex-col justify-between items-start text-left shadow-2xl hover:border-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary cursor-pointer">
+              <span class="px-3 py-1 rounded-full bg-surface-dim/90 border border-tertiary/40 font-label text-label-sm text-tertiary" data-design-text-token="label-sm">DOOR 04</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="material-symbols-outlined text-display-md-mobile text-tertiary" aria-hidden="true">language</span>
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">CLIENT WEBSITE PROJECT</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Website created for a client.</p>
+              </div>
+              <div class="w-full flex items-center justify-between pt-2 border-t border-outline-variant/40">
+                <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Click to Open</span>
+                <span class="w-3 h-7 rounded-full bg-tertiary/80 border border-on-tertiary" aria-hidden="true"></span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Revealed Room Interior Panel (appears when any door is clicked) -->
+        <div id="door-room-panel" class="hidden rounded-xl bg-surface-container-low/90 backdrop-blur-xl border border-tertiary/50 p-gutter-xl shadow-2xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 rounded-lg overflow-hidden bg-surface-container-lowest border border-outline-variant/50 aspect-video">
+              <img id="room-image" src="https://lh3.googleusercontent.com/aida/ALJJyrCZiOY2b433-zTq_TgImmgqgiGZ8JdmYqlleif6Wd9_N-zxVVubFeeKzrvNlajNXsusaZUPkg32nfYr_NSulh896rBeU2FQn8n1soPmFoVV2WD3kRbdOv4koa6Tr8LkgQj0RWpNC0EjCX2e5X3DJWiWiMsKgslEZc_Wl113cdKejIkUihzuqJkdGjmrev9Wmg_jJgLbKS4Aym3z2fWKvN3Jx6Z2d74X3HU3fDdyhIQGxpxVoSWGC-y2KWgA4R8" alt class="w-full h-full object-cover">
+            </div>
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="room-door-tag" class="font-label text-label-sm text-tertiary uppercase" data-design-text-token="label-sm">DOOR 01</span>
+                <button id="back-to-hallway-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container text-on-surface font-label text-label-lg border border-outline-variant hover:border-tertiary hover:text-tertiary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                  <span data-design-text-token="label-lg">Back to Hallway</span>
+                </button>
+              </div>
+              <h3 id="room-title" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Project Title</h3>
+              <p id="room-desc" class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg"></p>
+              <ul id="room-highlights" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs font-body text-body-md text-on-surface"></ul>
+              <div id="room-tech" class="flex flex-wrap gap-gutter-xs pt-1"></div>
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-2">
+                <a id="room-live-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg border border-primary/40 hover:bg-secondary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">rocket_launch</span>
+                  <span data-design-text-token="label-lg">Live Demo</span>
+                </a>
+                <button id="room-github-btn" type="button" data-toast="GitHub repository link placeholder — add your repository URL when ready." class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-surface-container text-on-surface font-label text-label-lg border border-outline-variant hover:border-tertiary hover:text-tertiary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+                  <span data-design-text-token="label-lg">GitHub</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT – INTERACTIVE 3D DESK LAMP -->
+    <section id="contact" class="relative py-section px-page-margin bg-surface-dim border-t border-outline-variant/20">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <span class="font-label text-label-lg text-tertiary uppercase tracking-widest" data-design-text-token="label-lg">04 / Developer Desk</span>
+          <h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface" data-design-text-token="display-md">Pull the Light to Discover My Contact</h2>
+          <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+            Drag the desk lamp&#39;s pull chain downward (or click Pull Chain) to reveal my contact details.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- 3D Desk Lamp + Interactive Pull Chain -->
+          <div class="lg:col-span-6 relative h-96 rounded-xl bg-surface-container-lowest border border-outline-variant/50 overflow-hidden shadow-2xl">
+            <canvas id="lamp-canvas" class="w-full h-full" aria-label="Interactive 3D Desk Lamp"></canvas>
+
+            <!-- Interactive Pull Chain Overlay -->
+            <div class="absolute right-8 top-12 flex flex-col items-center">
+              <div id="chain-cord" class="w-0.5 h-24 bg-outline transition-all duration-state-change"></div>
+              <button id="pull-chain-btn" type="button" aria-label="Pull the light chain downward to reveal contact" class="pull-chain-handle w-12 h-12 rounded-full bg-primary-container text-on-primary-container border-2 border-tertiary flex items-center justify-center shadow-2xl cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lightbulb</span>
+              </button>
+              <span class="mt-2 font-label text-label-sm text-tertiary bg-surface-dim/85 px-2.5 py-1 rounded-full border border-tertiary/40" data-design-text-token="label-sm">Drag / Click</span>
+            </div>
+          </div>
+
+          <!-- Hidden Contact Panel Revealed by Pull Chain -->
+          <div class="lg:col-span-6">
+            <div id="lamp-hidden-hint" class="rounded-xl bg-surface-container-low/70 backdrop-blur-xl border border-dashed border-outline-variant p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md min-h-96">
+              <span class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-primary border border-primary/40">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">wb_incandescent</span>
+              </span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pull the Light to Discover My Contact</h3>
+              <p class="font-body text-body-md text-on-surface-variant max-w-md" data-design-text-token="body-md">
+                The 3D desk lamp is illuminated. Drag the pull chain downward to reveal my contact information.
+              </p>
+            </div>
+
+            <div id="lamp-revealed-contact" class="hidden rounded-xl bg-surface-container-low/85 backdrop-blur-xl border border-tertiary/50 p-gutter-xl flex flex-col gap-gutter-lg shadow-2xl">
+              <div class="flex flex-col gap-gutter-xs border-b border-outline-variant/40 pb-gutter-md">
+                <span class="font-label text-label-sm text-tertiary uppercase" data-design-text-token="label-sm">Contact Revealed</span>
+                <h3 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Divyansh Shah</h3>
+                <p class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Frontend Developer</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="rounded-md bg-surface-container p-gutter-md border border-outline-variant/40">
+                  <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Email</span>
+                  <a href="mailto:divyanshshah2606@gmail.com" class="font-body text-body-md text-tertiary hover:underline break-all" data-design-text-token="body-md">divyanshshah2606@gmail.com</a>
+                </div>
+                <div class="rounded-md bg-surface-container p-gutter-md border border-outline-variant/40">
+                  <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Phone</span>
+                  <a href="tel:7990338879" class="font-body text-body-md text-tertiary hover:underline tabular-nums" data-design-text-token="body-md">7990338879</a>
+                </div>
+                <div class="rounded-md bg-surface-container p-gutter-md border border-outline-variant/40">
+                  <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">GitHub</span>
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">[Add GitHub URL]</span>
+                </div>
+                <div class="rounded-md bg-surface-container p-gutter-md border border-outline-variant/40">
+                  <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">LinkedIn</span>
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">[Add LinkedIn URL]</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-2">
+                <button id="open-contact-modal-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg border border-tertiary/50 hover:bg-secondary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                  <span data-design-text-token="label-lg">Contact Me</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-gutter-xl px-page-margin bg-surface border-t border-outline-variant/20">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        © 2026 Divyansh Shah — Frontend Developer. Built with Three.js.
+      </p>
+      <a href="#hero" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-tertiary hover:text-primary transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Back to Top</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Contact Me Modal -->
+  <div id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-gutter-md bg-surface-dim/85 backdrop-blur-lg">
+    <div class="max-w-lg w-full rounded-xl bg-surface-container-low border border-outline-variant/60 p-gutter-xl shadow-2xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 id="contact-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Send a Message to Divyansh</h3>
+        <button id="close-contact-modal" type="button" aria-label="Close contact dialog" class="w-10 h-10 rounded-full bg-surface-container text-on-surface border border-outline-variant flex items-center justify-center hover:border-tertiary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="world-contact-form" novalidate class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Full Name</span>
+          <input id="wc-name" type="text" required placeholder="Your name" class="w-full rounded-DEFAULT bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-md py-2.5 font-body text-body-md focus:border-tertiary focus-visible:ring-2 focus-visible:ring-tertiary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email Address</span>
+          <input id="wc-email" type="email" required placeholder="you@domain.com" class="w-full rounded-DEFAULT bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-md py-2.5 font-body text-body-md focus:border-tertiary focus-visible:ring-2 focus-visible:ring-tertiary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Message</span>
+          <textarea id="wc-msg" rows="3" required placeholder="Write your message..." class="w-full rounded-DEFAULT bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-md py-2.5 font-body text-body-md focus:border-tertiary focus-visible:ring-2 focus-visible:ring-tertiary focus:outline-none"></textarea>
+        </label>
+        <div id="wc-feedback" role="alert" class="hidden rounded-DEFAULT px-gutter-md py-2.5 font-body text-body-md"></div>
+        <button type="submit" class="px-gutter-xl py-3 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg border border-tertiary/50 hover:bg-secondary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Send Message</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="051dbd5835672d54===../../images/project_studyhub_ai.jpg|||823aae7584a3b879===../../images/project_studyhub_manager.jpg|||d11fca5a6ce66876===../../images/project_portfolio_3d.jpg|||09f69dcd910c1ef2===../../images/project_khedut_metra.jpg">
+    (function () {
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Loader
+      const loader = document.getElementById('world-loader');
+      function hideLoader() {
+        if (!loader) return;
+        loader.style.opacity = '0';
+        setTimeout(() => { loader.style.display = 'none'; }, 350);
+      }
+      window.addEventListener('load', () => setTimeout(hideLoader, 300));
+      setTimeout(hideLoader, 900);
+
+      // Mobile Nav
+      const navToggle = document.getElementById('mobile-nav-toggle');
+      const navDrawer = document.getElementById('mobile-nav-drawer');
+      if (navToggle && navDrawer) {
+        navToggle.addEventListener('click', () => {
+          const opening = navDrawer.classList.contains('hidden');
+          navDrawer.classList.toggle('hidden');
+          navToggle.setAttribute('aria-expanded', String(opening));
+        });
+        navDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+          navDrawer.classList.add('hidden');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }));
+      }
+
+      // Toast
+      const toastEl = document.getElementById('world-toast');
+      const toastMsg = document.getElementById('world-toast-msg');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 3500);
+      }
+      document.querySelectorAll('[data-toast]').forEach(b => {
+        b.addEventListener('click', () => showToast(b.getAttribute('data-toast')));
+      });
+
+      // 1. Typing Animation for Hero
+      const typingEl = document.getElementById('hero-typing-heading');
+      const fullText = 'Hi, my name is Divyansh Shah.\nI am a Frontend Developer.\nWelcome to my World!';
+      if (typingEl && !prefersReducedMotion) {
+        let idx = 0;
+        typingEl.textContent = '';
+        function typeNext() {
+          if (idx <= fullText.length) {
+            typingEl.textContent = fullText.slice(0, idx);
+            idx++;
+            setTimeout(typeNext, 28);
+          }
+        }
+        setTimeout(typeNext, 250);
+      }
+
+      // 2. Hero 3D Developer Character + Laptop + Workspace
+      function initHeroWorld() {
+        const canvas = document.getElementById('world-hero-canvas');
+        if (!canvas || typeof THREE === 'undefined') return;
+        try {
+          const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight, false);
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(45, (canvas.clientWidth || window.innerWidth) / (canvas.clientHeight || window.innerHeight), 0.1, 100);
+          camera.position.set(0, 0.8, 7.2);
+
+          scene.add(new THREE.AmbientLight(0xB4C5FF, 0.8));
+          const keyLight = new THREE.PointLight(0x4CD7F6, 2.5, 25);
+          keyLight.position.set(3, 4, 4);
+          scene.add(keyLight);
+          const rimLight = new THREE.PointLight(0x7C3AED, 2.2, 25);
+          rimLight.position.set(-4, 2, 2);
+          scene.add(rimLight);
+
+          const worldGroup = new THREE.Group();
+          worldGroup.position.set(1.9, -0.3, 0);
+          scene.add(worldGroup);
+
+          // Glowing Workspace Platform
+          const platform = new THREE.Mesh(
+            new THREE.CylinderGeometry(2.3, 2.5, 0.16, 48),
+            new THREE.MeshStandardMaterial({ color: 0x151B2B, metalness: 0.7, roughness: 0.3 })
+          );
+          platform.position.y = -1.1;
+          worldGroup.add(platform);
+
+          const platformRing = new THREE.Mesh(
+            new THREE.TorusGeometry(2.45, 0.025, 16, 80),
+            new THREE.MeshBasicMaterial({ color: 0x4CD7F6 })
+          );
+          platformRing.rotation.x = Math.PI / 2;
+          platformRing.position.y = -1.0;
+          worldGroup.add(platformRing);
+
+          // Stylized 3D Developer Character standing in center
+          const charGroup = new THREE.Group();
+          worldGroup.add(charGroup);
+
+          const suitMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.4, metalness: 0.3 });
+          const accentMat = new THREE.MeshStandardMaterial({ color: 0x2563EB, emissive: 0x1D4ED8, emissiveIntensity: 0.4 });
+          const skinMat = new THREE.MeshStandardMaterial({ color: 0xE2C4A8, roughness: 0.6 });
+
+          // Legs
+          const legGeo = new THREE.CylinderGeometry(0.12, 0.1, 0.9, 16);
+          const leftLeg = new THREE.Mesh(legGeo, suitMat);
+          leftLeg.position.set(-0.22, -0.55, 0);
+          const rightLeg = new THREE.Mesh(legGeo, suitMat);
+          rightLeg.position.set(0.22, -0.55, 0);
+          charGroup.add(leftLeg, rightLeg);
+
+          // Torso
+          const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.28, 0.95, 20), accentMat);
+          torso.position.y = 0.32;
+          charGroup.add(torso);
+
+          // Head
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 24), skinMat);
+          head.position.y = 1.05;
+          charGroup.add(head);
+
+          // Glowing Visor / Glasses
+          const visor = new THREE.Mesh(
+            new THREE.BoxGeometry(0.42, 0.1, 0.18),
+            new THREE.MeshBasicMaterial({ color: 0x4CD7F6 })
+          );
+          visor.position.set(0, 1.08, 0.2);
+          charGroup.add(visor);
+
+          // Arms holding laptop
+          const armGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.65, 12);
+          const leftArm = new THREE.Mesh(armGeo, suitMat);
+          leftArm.position.set(-0.42, 0.35, 0.22);
+          leftArm.rotation.x = -Math.PI / 3;
+          const rightArm = new THREE.Mesh(armGeo, suitMat);
+          rightArm.position.set(0.42, 0.35, 0.22);
+          rightArm.rotation.x = -Math.PI / 3;
+          charGroup.add(leftArm, rightArm);
+
+          // 3D Laptop
+          const laptopBase = new THREE.Mesh(
+            new THREE.BoxGeometry(0.85, 0.04, 0.55),
+            new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.8, roughness: 0.2 })
+          );
+          laptopBase.position.set(0, 0.2, 0.58);
+          charGroup.add(laptopBase);
+
+          const laptopScreen = new THREE.Mesh(
+            new THREE.BoxGeometry(0.85, 0.52, 0.04),
+            new THREE.MeshBasicMaterial({ color: 0x4CD7F6 })
+          );
+          laptopScreen.position.set(0, 0.44, 0.34);
+          laptopScreen.rotation.x = -0.22;
+          charGroup.add(laptopScreen);
+
+          // Floating geometric code particles
+          const floaters = [];
+          const floaterGeo = new THREE.OctahedronGeometry(0.18, 0);
+          for (let i = 0; i < 6; i++) {
+            const m = new THREE.Mesh(floaterGeo, new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0x4CD7F6 : 0xD2BBFF, wireframe: true }));
+            const ang = (i / 6) * Math.PI * 2;
+            m.position.set(Math.cos(ang) * 2.1, 0.5 + (i % 3) * 0.4, Math.sin(ang) * 1.4);
+            worldGroup.add(m);
+            floaters.push({ mesh: m, baseY: m.position.y, phase: i });
+          }
+
+          let mx = 0, my = 0;
+          if (!prefersReducedMotion) {
+            window.addEventListener('mousemove', (e) => {
+              mx = (e.clientX / window.innerWidth - 0.5) * 0.8;
+              my = (e.clientY / window.innerHeight - 0.5) * 0.4;
+            });
+          }
+
+          window.addEventListener('resize', () => {
+            const w = canvas.clientWidth || window.innerWidth;
+            const h = canvas.clientHeight || window.innerHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h, false);
+          });
+
+          const clock = new THREE.Clock();
+          function animate() {
+            const t = clock.getElapsedTime();
+            if (!prefersReducedMotion) {
+              worldGroup.rotation.y = Math.sin(t * 0.35) * 0.2 + mx * 0.45;
+              worldGroup.rotation.x = -my * 0.2;
+              charGroup.position.y = Math.sin(t * 1.6) * 0.05;
+              floaters.forEach(f => {
+                f.mesh.rotation.y = t * 0.8;
+                f.mesh.position.y = f.baseY + Math.sin(t * 1.5 + f.phase) * 0.16;
+              });
+            }
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+          }
+          animate();
+        } catch (e) {}
+      }
+
+      // 3. About Me — 3D Unlockable Treasure Chest
+      let chestUnlocked = false;
+      function initChestWorld() {
+        const canvas = document.getElementById('chest-canvas');
+        const btn = document.getElementById('unlock-chest-btn');
+        const label = document.getElementById('unlock-chest-label');
+        const badge = document.getElementById('chest-status-badge');
+        const lockedHint = document.getElementById('chest-locked-hint');
+        const revealedPanel = document.getElementById('chest-revealed-content');
+
+        let lidPivot = null;
+        let lockShackle = null;
+        let glowCore = null;
+
+        function toggleChest() {
+          chestUnlocked = !chestUnlocked;
+          if (chestUnlocked) {
+            lockedHint?.classList.add('hidden');
+            revealedPanel?.classList.remove('hidden');
+            if (label) label.textContent = 'Lock Chest Again';
+            if (badge) badge.textContent = 'UNLOCKED — STORY REVEALED';
+          } else {
+            lockedHint?.classList.remove('hidden');
+            revealedPanel?.classList.add('hidden');
+            if (label) label.textContent = 'Unlock My Story';
+            if (badge) badge.textContent = 'LOCKED — CLICK TO UNLOCK';
+          }
+        }
+
+        btn?.addEventListener('click', toggleChest);
+        canvas?.addEventListener('click', toggleChest);
+
+        if (!canvas || typeof THREE === 'undefined') return;
+        try {
+          const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(canvas.clientWidth || 440, canvas.clientHeight || 360, false);
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(45, (canvas.clientWidth || 440) / (canvas.clientHeight || 360), 0.1, 100);
+          camera.position.set(0, 1.3, 4.6);
+          camera.lookAt(0, 0.2, 0);
+
+          scene.add(new THREE.AmbientLight(0xB4C5FF, 0.8));
+          const spot = new THREE.PointLight(0x4CD7F6, 2.5, 15);
+          spot.position.set(2, 3, 3);
+          scene.add(spot);
+
+          const chestGroup = new THREE.Group();
+          scene.add(chestGroup);
+
+          const woodMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, metalness: 0.4, roughness: 0.5 });
+          const trimMat = new THREE.MeshStandardMaterial({ color: 0x4CD7F6, metalness: 0.8, roughness: 0.2 });
+
+          // Chest Base
+          const base = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.0, 1.4), woodMat);
+          base.position.y = -0.2;
+          chestGroup.add(base);
+
+          // Glowing Core inside chest
+          glowCore = new THREE.Mesh(
+            new THREE.SphereGeometry(0.45, 24, 24),
+            new THREE.MeshBasicMaterial({ color: 0x4CD7F6, transparent: true, opacity: 0.2 })
+          );
+          glowCore.position.y = 0.2;
+          chestGroup.add(glowCore);
+
+          // Lid Pivot at back edge
+          lidPivot = new THREE.Group();
+          lidPivot.position.set(0, 0.3, -0.7);
+          chestGroup.add(lidPivot);
+
+          const lid = new THREE.Mesh(new THREE.BoxGeometry(2.24, 0.45, 1.44), woodMat);
+          lid.position.set(0, 0.22, 0.7);
+          lidPivot.add(lid);
+
+          const trim = new THREE.Mesh(new THREE.BoxGeometry(2.28, 0.08, 1.48), trimMat);
+          trim.position.set(0, 0.02, 0.7);
+          lidPivot.add(trim);
+
+          // Antique Lock on Front
+          const lockBody = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.36, 0.14), trimMat);
+          lockBody.position.set(0, 0.12, 0.75);
+          chestGroup.add(lockBody);
+
+          lockShackle = new THREE.Mesh(
+            new THREE.TorusGeometry(0.12, 0.03, 12, 24, Math.PI),
+            trimMat
+          );
+          lockShackle.position.set(0, 0.32, 0.75);
+          chestGroup.add(lockShackle);
+
+          const clock = new THREE.Clock();
+          function animateChest() {
+            const t = clock.getElapsedTime();
+            const targetLid = chestUnlocked ? -Math.PI / 2.2 : 0;
+            const targetShackleY = chestUnlocked ? 0.48 : 0.32;
+            const targetGlow = chestUnlocked ? 0.9 : 0.15;
+
+            lidPivot.rotation.x += (targetLid - lidPivot.rotation.x) * 0.1;
+            lockShackle.position.y += (targetShackleY - lockShackle.position.y) * 0.12;
+            glowCore.material.opacity += (targetGlow - glowCore.material.opacity) * 0.1;
+
+            if (!prefersReducedMotion) {
+              chestGroup.rotation.y = Math.sin(t * 0.5) * 0.22;
+            }
+            renderer.render(scene, camera);
+            requestAnimationFrame(animateChest);
+          }
+          animateChest();
+        } catch (e) {}
+      }
+
+      // 4. Education Scroll Progress Fill
+      const eduFill = document.getElementById('edu-progress-fill');
+      const eduSec = document.getElementById('education');
+      if (eduFill && eduSec && !prefersReducedMotion) {
+        window.addEventListener('scroll', () => {
+          const rect = eduSec.getBoundingClientRect();
+          const prog = Math.max(0.15, Math.min(1, (window.innerHeight - rect.top) / (rect.height + 200)));
+          eduFill.style.transform = `scaleY(${prog.toFixed(2)})`;
+          eduFill.style.transformOrigin = 'top';
+        }, { passive: true });
+      }
+
+      // 5. Four Interactive 3D Project Doors
+      const doorRooms = {
+        'studyhub': {
+          tag: 'DOOR 01 — STUDYHUB',
+          title: 'STUDYHUB',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCZiOY2b433-zTq_TgImmgqgiGZ8JdmYqlleif6Wd9_N-zxVVubFeeKzrvNlajNXsusaZUPkg32nfYr_NSulh896rBeU2FQn8n1soPmFoVV2WD3kRbdOv4koa6Tr8LkgQj0RWpNC0EjCX2e5X3DJWiWiMsKgslEZc_Wl113cdKejIkUihzuqJkdGjmrev9Wmg_jJgLbKS4Aym3z2fWKvN3Jx6Z2d74X3HU3fDdyhIQGxpxVoSWGC-y2KWgA4R8',
+          desc: 'My educational resource-sharing platform built to help students access notes, assignments, question papers, and student resources in one place.',
+          highlights: ['Organized Study Notes', 'Assignments & Question Papers', 'Student Resource Sharing', 'AI-Assisted Learning'],
+          tech: ['HTML', 'CSS', 'JavaScript', 'API'],
+          liveUrl: 'https://divyansh-studyhub.lovable.app'
+        },
+        'studyhub-manager': {
+          tag: 'DOOR 02 — STUDYHUB AI MANAGER',
+          title: 'STUDYHUB AI MANAGER',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrD3rUXU1Au7UDI4C4zbyUZVBKgLA2dRUwpdEBc4LKKujH8bI6icxFRdPR8SsM2ry_UYPflBGG7M2w3LSZQqJLIwjXkFo4HZ9cjcEWAeaw-CM9OOxpdpv7e-62IAgsF4nhk1OLzyr0nFaHDi9G0l2tQUK-BMJUTshid-W19mpBGcO0IDqG3VVZ0wggmh6l3eIza9WDdqO9lh9EpDc9oWBmk91sfwJMrkLHEJNGbR8d9_oAtPtxYlM_N1XZ6Heo26s3UWSw',
+          desc: 'My AI-powered website management concept designed for website monitoring, health reports, error tracking, and maintenance workflows.',
+          highlights: ['Website Health Monitoring', 'Automated Error Tracking', 'Diagnostic Health Reports', 'Maintenance Assistance'],
+          tech: ['HTML', 'CSS', 'API', 'Diagnostics UI'],
+          liveUrl: 'https://divyansh-studyhub.lovable.app/manager'
+        },
+        'portfolio': {
+          tag: 'DOOR 03 — PERSONAL PORTFOLIO',
+          title: 'PERSONAL PORTFOLIO',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDgV4H1-5LZj6rWc3turXVwxxvWkKRO81dggsElrSyOIaBYKsZAKBzt1f-xL8uR8qq3wQOrLbnognSJFbUT2zKJs4Q255aHcO9ZIkaaAEnSko4n4jVcNZ4oCMM2bDA2kTEPs72zh6qXgH6cwJ8tuAjtlIZ5ujuEE3uYzcCBxm7NrkTEPbAkfaSOAy8DOdZGN4d56xNtxiiLkXfO5YOw2LMjnDtCDHwLuE-bja_TYI93RgiRtqGzcUlRzXII-7wW',
+          desc: 'My personal developer portfolio showcasing 3D animations, interactive elements, and modern frontend development skills.',
+          highlights: ['Three.js 3D Scenes', 'Interactive Micro-Animations', 'Responsive Dark Glass UI', 'Accessible Semantic Code'],
+          tech: ['Three.js', 'Tailwind CSS', 'JavaScript']
+        },
+        'client-project': {
+          tag: 'DOOR 04 — CLIENT WEBSITE PROJECT',
+          title: 'CLIENT WEBSITE PROJECT',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDQtnG1sKd2b_2ebDghTEIYNXkfZgaXalAYqcVvLldC5IojOSoqnJHyWvIWfsSdqXxHAgvDxR7ofbV2gdjXbn24vyYKk01KfJMETuiXuqkK-D9ZQxcizbbk8B_MUaxVw1iKZmHrpjbNoXeYq1vrknkBBekpkOzu_6w0GmE55lg0iBdA7bisQ9jSuzEVY0u3CMlj2u2VS52-9OTlI0V_jwhEs0VsXwjrv5NmlUfn_0zE5rfrzVYoa15s1uOVjhZz',
+          desc: 'A website created for a client. Preview image and details are shown below as placeholders until real client screenshots and links are provided.',
+          highlights: ['Client-Focused Structure', 'Responsive Multi-Device Layout', 'Clear Information Hierarchy', 'Placeholder Preview'],
+          tech: ['HTML', 'CSS', 'JavaScript']
+        }
+      };
+
+      const doorFrames = document.querySelectorAll('.door-frame');
+      const roomPanel = document.getElementById('door-room-panel');
+      const roomImg = document.getElementById('room-image');
+      const roomTag = document.getElementById('room-door-tag');
+      const roomTitle = document.getElementById('room-title');
+      const roomDesc = document.getElementById('room-desc');
+      const roomHighlights = document.getElementById('room-highlights');
+      const roomTech = document.getElementById('room-tech');
+      const roomLiveBtn = document.getElementById('room-live-btn');
+
+      document.querySelectorAll('[data-open-door]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-open-door');
+          const data = doorRooms[id];
+          if (!data) return;
+
+          doorFrames.forEach(f => f.classList.toggle('is-open', f.getAttribute('data-door-id') === id));
+          roomImg.src = data.image;
+          roomImg.alt = data.title + ' preview';
+          roomTag.textContent = data.tag;
+          roomTitle.textContent = data.title;
+          roomDesc.textContent = data.desc;
+          roomHighlights.innerHTML = data.highlights.map(h => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span><span>${h}</span></li>`).join('');
+          roomTech.innerHTML = data.tech.map(t => `<span class="px-3 py-1 rounded-full bg-surface-container text-tertiary font-label text-label-sm border border-outline-variant/40">${t}</span>`).join('');
+          if (data.liveUrl) {
+            roomLiveBtn.href = data.liveUrl;
+            roomLiveBtn.classList.remove('hidden');
+          } else {
+            roomLiveBtn.classList.add('hidden');
+          }
+          roomPanel.classList.remove('hidden');
+          roomPanel.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+        });
+      });
+
+      document.getElementById('back-to-hallway-btn')?.addEventListener('click', () => {
+        doorFrames.forEach(f => f.classList.remove('is-open'));
+        roomPanel?.classList.add('hidden');
+      });
+
+      // 6. Contact — Interactive 3D Desk Lamp + Pull Chain Drag
+      let contactRevealed = false;
+      function initDeskLamp() {
+        const canvas = document.getElementById('lamp-canvas');
+        const pullBtn = document.getElementById('pull-chain-btn');
+        const cord = document.getElementById('chain-cord');
+        const hiddenHint = document.getElementById('lamp-hidden-hint');
+        const revealedContact = document.getElementById('lamp-revealed-contact');
+
+        let lampGroup = null;
+        let lampLight = null;
+        let pullOffset = 0;
+
+        function revealContact() {
+          contactRevealed = !contactRevealed;
+          if (contactRevealed) {
+            hiddenHint?.classList.add('hidden');
+            revealedContact?.classList.remove('hidden');
+          } else {
+            hiddenHint?.classList.remove('hidden');
+            revealedContact?.classList.add('hidden');
+          }
+        }
+
+        if (pullBtn && cord) {
+          let startY = 0;
+          let dragging = false;
+          let dragged = false;
+
+          pullBtn.addEventListener('pointerdown', (e) => {
+            dragging = true;
+            dragged = false;
+            startY = e.clientY;
+            pullBtn.setPointerCapture(e.pointerId);
+          });
+
+          pullBtn.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            const dy = Math.max(0, Math.min(48, e.clientY - startY));
+            if (dy > 6) dragged = true;
+            pullOffset = dy / 48;
+            pullBtn.style.transform = `translateY(${dy}px)`;
+            cord.style.height = (96 + dy) + 'px';
+          });
+
+          pullBtn.addEventListener('pointerup', () => {
+            if (!dragging) return;
+            dragging = false;
+            pullBtn.style.transform = '';
+            cord.style.height = '96px';
+            if (pullOffset > 0.35 || !dragged) {
+              revealContact();
+            }
+            pullOffset = 0;
+          });
+        }
+
+        if (!canvas || typeof THREE === 'undefined') return;
+        try {
+          const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(canvas.clientWidth || 560, canvas.clientHeight || 384, false);
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(45, (canvas.clientWidth || 560) / (canvas.clientHeight || 384), 0.1, 100);
+          camera.position.set(0, 1.8, 5.2);
+          camera.lookAt(0, 0.2, 0);
+
+          scene.add(new THREE.AmbientLight(0xB4C5FF, 0.5));
+          lampLight = new THREE.PointLight(0x4CD7F6, 3.2, 12);
+          lampLight.position.set(0.1, 1.1, 0.4);
+          scene.add(lampLight);
+
+          // Desk Surface
+          const desk = new THREE.Mesh(
+            new THREE.BoxGeometry(4.2, 0.18, 2.2),
+            new THREE.MeshStandardMaterial({ color: 0x151B2B, metalness: 0.5, roughness: 0.4 })
+          );
+          desk.position.y = -0.85;
+          scene.add(desk);
+
+          // Adjustable 3D Desk Lamp
+          lampGroup = new THREE.Group();
+          lampGroup.position.set(-0.2, -0.75, 0);
+          scene.add(lampGroup);
+
+          const metalMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.85, roughness: 0.2 });
+          const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.52, 0.12, 32), metalMat);
+          lampGroup.add(lampBase);
+
+          const lowerArm = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.3, 16), metalMat);
+          lowerArm.position.set(-0.2, 0.65, 0);
+          lowerArm.rotation.z = 0.25;
+          lampGroup.add(lowerArm);
+
+          const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.1, 16), metalMat);
+          upperArm.position.set(0.1, 1.55, 0);
+          upperArm.rotation.z = -0.55;
+          lampGroup.add(upperArm);
+
+          const shade = new THREE.Mesh(
+            new THREE.ConeGeometry(0.48, 0.55, 32, 1, true),
+            new THREE.MeshStandardMaterial({ color: 0x2563EB, metalness: 0.6, roughness: 0.3, side: THREE.DoubleSide })
+          );
+          shade.position.set(0.55, 1.75, 0);
+          shade.rotation.z = -0.35;
+          lampGroup.add(shade);
+
+          const bulb = new THREE.Mesh(
+            new THREE.SphereGeometry(0.14, 16, 16),
+            new THREE.MeshBasicMaterial({ color: 0x4CD7F6 })
+          );
+          bulb.position.set(0.58, 1.58, 0);
+          lampGroup.add(bulb);
+
+          // Light Cone
+          const cone = new THREE.Mesh(
+            new THREE.ConeGeometry(1.3, 2.3, 32, 1, true),
+            new THREE.MeshBasicMaterial({ color: 0x4CD7F6, transparent: true, opacity: 0.12, side: THREE.DoubleSide })
+          );
+          cone.position.set(0.75, 0.5, 0);
+          cone.rotation.z = -0.2;
+          lampGroup.add(cone);
+
+          const clock = new THREE.Clock();
+          function animateLamp() {
+            const t = clock.getElapsedTime();
+            const targetTilt = -pullOffset * 0.22;
+            lampGroup.rotation.z += (targetTilt - lampGroup.rotation.z) * 0.15;
+            lampLight.intensity = contactRevealed ? 4.0 : 2.8 + Math.sin(t * 2) * 0.2;
+            renderer.render(scene, camera);
+            requestAnimationFrame(animateLamp);
+          }
+          animateLamp();
+        } catch (e) {}
+      }
+
+      // Contact Modal
+      const cModal = document.getElementById('contact-modal');
+      document.getElementById('open-contact-modal-btn')?.addEventListener('click', () => {
+        cModal?.classList.remove('hidden');
+        cModal?.classList.add('flex');
+      });
+      document.getElementById('close-contact-modal')?.addEventListener('click', () => {
+        cModal?.classList.add('hidden');
+        cModal?.classList.remove('flex');
+      });
+      document.getElementById('world-contact-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('wc-name').value.trim();
+        const email = document.getElementById('wc-email').value.trim();
+        const msg = document.getElementById('wc-msg').value.trim();
+        const fb = document.getElementById('wc-feedback');
+        fb.classList.remove('hidden', 'bg-error-container', 'text-on-error-container', 'bg-success', 'text-on-success');
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !msg) {
+          fb.classList.add('bg-error-container', 'text-on-error-container');
+          fb.textContent = 'Please fill in your name, a valid email, and a message.';
+          return;
+        }
+        fb.classList.add('bg-success', 'text-on-success');
+        fb.textContent = `Thank you, ${name}! Your message is ready.`;
+        e.target.reset();
+      });
+
+      // 7. Interactive 3D Speaking Boy Presenter for Practical Skills
+      function initSkillsReactor() {
+        const canvas = document.getElementById('skills-reactor-canvas');
+        const nameEl = document.getElementById('reactor-skill-name');
+        const descEl = document.getElementById('reactor-skill-desc');
+        let speakBoost = 0;
+
+        document.querySelectorAll('.reactor-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const skill = card.getAttribute('data-reactor-skill');
+            const detail = card.getAttribute('data-reactor-detail');
+            if (nameEl) nameEl.textContent = `Divyansh Bot on ${skill}:`;
+            if (descEl) descEl.textContent = detail;
+            speakBoost = 1.0;
+            document.querySelectorAll('.reactor-card').forEach(c => c.classList.remove('border-tertiary', 'bg-surface-container-high'));
+            card.classList.add('border-tertiary', 'bg-surface-container-high');
+          });
+        });
+
+        if (!canvas || typeof THREE === 'undefined') return;
+        try {
+          const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(canvas.clientWidth || 380, canvas.clientHeight || 256, false);
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(42, (canvas.clientWidth || 380) / (canvas.clientHeight || 256), 0.1, 100);
+          camera.position.set(0.35, 0.7, 3.8);
+          camera.lookAt(0, 0.35, 0);
+
+          scene.add(new THREE.AmbientLight(0xB4C5FF, 0.85));
+          const spot = new THREE.PointLight(0x4CD7F6, 2.4, 15);
+          spot.position.set(2, 3, 3);
+          scene.add(spot);
+
+          const boy = new THREE.Group();
+          boy.position.set(-0.55, -0.35, 0);
+          scene.add(boy);
+
+          const suitMat = new THREE.MeshStandardMaterial({ color: 0x2563EB, roughness: 0.4 });
+          const skinMat = new THREE.MeshStandardMaterial({ color: 0xE2C4A8, roughness: 0.6 });
+          const darkMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.5 });
+
+          const baseRing = new THREE.Mesh(
+            new THREE.TorusGeometry(0.7, 0.025, 16, 48),
+            new THREE.MeshBasicMaterial({ color: 0x4CD7F6 })
+          );
+          baseRing.rotation.x = Math.PI / 2;
+          baseRing.position.y = -0.1;
+          boy.add(baseRing);
+
+          const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.22, 0.75, 20), suitMat);
+          torso.position.y = 0.45;
+          boy.add(torso);
+
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 24), skinMat);
+          head.position.y = 1.05;
+          boy.add(head);
+
+          const visor = new THREE.Mesh(
+            new THREE.BoxGeometry(0.34, 0.08, 0.14),
+            new THREE.MeshBasicMaterial({ color: 0x4CD7F6 })
+          );
+          visor.position.set(0, 1.07, 0.18);
+          boy.add(visor);
+
+          const leftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.5, 12), darkMat);
+          leftArm.position.set(-0.34, 0.5, 0);
+          leftArm.rotation.z = 0.25;
+          boy.add(leftArm);
+
+          const rightArmPivot = new THREE.Group();
+          rightArmPivot.position.set(0.32, 0.72, 0);
+          boy.add(rightArmPivot);
+          const rightArm = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.52, 12), darkMat);
+          rightArm.position.set(0.08, -0.22, 0.1);
+          rightArm.rotation.z = -0.5;
+          rightArm.rotation.x = -0.4;
+          rightArmPivot.add(rightArm);
+
+          const clock = new THREE.Clock();
+          function animateBoy() {
+            const t = clock.getElapsedTime();
+            speakBoost *= 0.94;
+            if (!prefersReducedMotion) {
+              boy.rotation.y = 0.35 + Math.sin(t * 0.8) * 0.15;
+              head.rotation.x = Math.sin(t * (2.5 + speakBoost * 8)) * (0.04 + speakBoost * 0.12);
+              rightArmPivot.rotation.x = Math.sin(t * (2.2 + speakBoost * 7)) * (0.15 + speakBoost * 0.45);
+            }
+            renderer.render(scene, camera);
+            requestAnimationFrame(animateBoy);
+          }
+          animateBoy();
+        } catch (e) {}
+      }
+
+      initHeroWorld();
+      initChestWorld();
+      initSkillsReactor();
+      initDeskLamp();
+    })();
+  </script>
+
+
+</body></html>
